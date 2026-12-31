@@ -1,0 +1,8 @@
+{
+  "name": "DEMO Mobile App",
+  "short_name": "DEMO",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#75d6df",
+  "theme_color": "#75d6df"
+}
