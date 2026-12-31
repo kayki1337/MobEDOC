@@ -4,13 +4,18 @@
 <head>
     <meta charset="UTF-8">
 
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0">
-
-<title>DEMO Mobile App</title>
-
-<link rel="manifest" href="./manifest.json">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#75d6df">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="MobEDOC">
+<meta name="apple-mobile-web-app-title" content="MobEDOC">
+
+<title>MobEDOC — DEMO</title>
+
+<!-- Важно: имя файла в репозитории начинается с большой буквы M. -->
+<link rel="manifest" href="./Manifest.json">
 
 <style>
 * {
@@ -487,6 +492,37 @@ body {
   font-size: 25px;
 }
 
+/* Установка приложения */
+.install-panel {
+  margin-top: 18px;
+  padding: 15px;
+  border-radius: 16px;
+  background: rgba(255,255,255,.72);
+}
+
+.install-panel p {
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.install-button {
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-radius: 12px;
+  background: #087bc4;
+  color: #fff;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.install-status {
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
 /* Адаптация для узких экранов */
 
 @media (max-width: 380px) {
@@ -673,6 +709,17 @@ body {
       Изменить данные
     </button>
 
+    <div class="install-panel">
+      <h3>Установка приложения</h3>
+      <p>Добавь MobEDOC на главный экран, чтобы запускать его отдельным окном без обычной адресной строки браузера.</p>
+      <button class="install-button" id="installButton" type="button" onclick="installApp()">
+        Установить приложение
+      </button>
+      <div class="install-status" id="installStatus" aria-live="polite">
+        Если кнопка установки недоступна, открой меню браузера и выбери «Добавить на главный экран».
+      </div>
+    </div>
+
     <p class="warning">
       DEMO • НЕОФИЦИАЛЬНЫЙ ПРОЕКТ
     </p>
@@ -782,6 +829,62 @@ const $ = id => document.getElementById(id);
 const STORAGE_KEY = "demoAppDataV1";
 
 let selectedPhoto = "";
+let deferredInstallPrompt = null;
+
+/* PWA: сохраняем системный запрос установки (Android/Chromium). */
+window.addEventListener("beforeinstallprompt", event => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  const button = $("installButton");
+  const status = $("installStatus");
+  if (button) button.hidden = false;
+  if (status) status.textContent = "Приложение готово к установке.";
+});
+
+/* Браузер сообщает, что пользователь установил приложение. */
+window.addEventListener("appinstalled", () => {
+  deferredInstallPrompt = null;
+  const button = $("installButton");
+  const status = $("installStatus");
+  if (button) {
+    button.textContent = "Приложение установлено";
+    button.disabled = true;
+  }
+  if (status) status.textContent = "MobEDOC добавлен на главный экран.";
+});
+
+function isAppInstalled() {
+  return window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true;
+}
+
+async function installApp() {
+  const status = $("installStatus");
+
+  if (isAppInstalled()) {
+    if (status) status.textContent = "Приложение уже запущено в отдельном режиме.";
+    return;
+  }
+
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    const choice = await deferredInstallPrompt.userChoice;
+    if (status) {
+      status.textContent = choice.outcome === "accepted"
+        ? "Установка подтверждена. Ищи иконку MobEDOC на главном экране."
+        : "Установка отменена. Её можно запустить позже.";
+    }
+    deferredInstallPrompt = null;
+    return;
+  }
+
+  const isIOS = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+  if (status) {
+    status.textContent = isIOS
+      ? "На iPhone: нажми «Поделиться» в Safari, затем «На экран Домой» и подтверди добавление."
+      : "Открой меню браузера (⋮) и выбери «Установить приложение» или «Добавить на главный экран». Если такого пункта нет, проверь, что сайт открыт по HTTPS и манифест загружается без ошибки.";
+  }
+}
 
 /* Навигация */
 
@@ -1032,6 +1135,17 @@ function updateTickerDate() {
     date +
     " • DEMO • НЕ НАСТОЯЩИЙ ДОКУМЕНТ";
 
+}
+
+/* Начальное состояние кнопки установки */
+if (isAppInstalled()) {
+  const installButton = $("installButton");
+  const installStatus = $("installStatus");
+  if (installButton) {
+    installButton.textContent = "Приложение установлено";
+    installButton.disabled = true;
+  }
+  if (installStatus) installStatus.textContent = "MobEDOC запущен как установленное приложение.";
 }
 
 /* Запуск приложения */
