@@ -1,0 +1,1046 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>DEMO Mobile App</title>
+
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#75d6df">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #75d6df;
+  color: #101820;
+}
+
+.app {
+  width: 100%;
+  max-width: 500px;
+  min-height: 100vh;
+  margin: auto;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 20% 20%,
+    #d8f8f6 0%, transparent 55%),
+    linear-gradient(135deg,#9ce9e9,#5ccbd8);
+  padding-bottom: 100px;
+}
+
+/* Верхняя область */
+
+.top-space {
+  height: 145px;
+  position: relative;
+}
+
+.language {
+  position: absolute;
+  top: 65px;
+  right: 32px;
+  background: rgba(255,255,255,.55);
+  border-radius: 30px;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: bold;
+}
+
+.flag {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(
+    to bottom,
+    #0876d1 50%,
+    #ffd52b 50%
+  );
+}
+
+/* Карточки */
+
+.cards-area {
+  overflow: hidden;
+  width: 100%;
+}
+
+.carousel {
+  display: flex;
+  gap: 22px;
+  padding-left: 3%;
+  transition: transform .35s ease;
+}
+
+.document {
+  flex: 0 0 94%;
+  height: 585px;
+  border-radius: 32px;
+  background: rgba(255,255,255,.57);
+  padding: 27px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.doc-title {
+  font-size: 29px;
+  font-weight: bold;
+  margin: 0 0 15px;
+}
+
+.doc-type {
+  color: #a32e2e;
+  font-weight: bold;
+  font-size: 11px;
+  margin-bottom: 22px;
+}
+
+.doc-info {
+  display: flex;
+  gap: 15px;
+  align-items: flex-start;
+}
+
+.photo {
+  width: 52%;
+  height: auto;
+  max-height: 230px;
+  border-radius: 20px;
+  background: white;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.details {
+  min-width: 0;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.details b {
+  font-weight: normal;
+}
+
+.details p {
+  margin: 3px 0 18px;
+  overflow-wrap: anywhere;
+}
+
+/* Бегущая строка */
+
+.divider {
+  height: 30px;
+  overflow: hidden;
+  background: linear-gradient(
+    90deg,
+    #a8ed91 0%,
+    #9de3a9 45%,
+    #8bd9cf 100%
+  );
+  margin: 40px -20px 30px;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  color: #101820;
+  font-size: 22px;
+  font-weight: 500;
+  border-top: 2px solid rgba(255,255,255,.35);
+  border-bottom: 2px solid rgba(255,255,255,.35);
+}
+
+.marquee {
+  display: inline-block;
+  padding-left: 100%;
+  animation: runningText 16s linear infinite;
+  color: #101820;
+}
+
+@keyframes runningText {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.full-name {
+  font-size: 28px;
+  line-height: 1.15;
+  text-transform: uppercase;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  position: relative;
+  z-index: 1;
+}
+
+/* Водяные знаки */
+
+.watermark {
+  position: absolute;
+  top: 48%;
+  left: -20%;
+  width: 140%;
+  transform: rotate(-24deg);
+  text-align: center;
+  font-size: 25px;
+  font-weight: bold;
+  color: rgba(180,0,0,.24);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.watermark-two {
+  position: absolute;
+  top: 75%;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  transform: rotate(-15deg);
+  color: rgba(170,0,0,.22);
+  font-size: 17px;
+  font-weight: bold;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.more {
+  position: absolute;
+  bottom: 38px;
+  right: 23px;
+  background: #000;
+  color: white;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* Точки */
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.4);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.dot.active {
+  background: white;
+}
+
+/* Страницы */
+
+.page {
+  display: none;
+  margin: 20px 15px;
+  padding: 22px;
+  min-height: 250px;
+  background: rgba(255,255,255,.6);
+  border-radius: 25px;
+}
+
+.page.active {
+  display: block;
+}
+
+.page h2 {
+  margin-top: 0;
+}
+
+/* Нижнее меню */
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 500px;
+  height: calc(78px + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  background: #050505;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  color: white;
+  z-index: 100;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 11px;
+  color: white;
+  background: transparent;
+  border: 0;
+  flex: 1;
+  height: 100%;
+  cursor: pointer;
+}
+
+.nav-icon {
+  font-size: 25px;
+}
+
+.nav-item.active {
+  color: #8edcf0;
+}
+
+/* Редактор */
+
+.editor-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.55);
+  z-index: 200;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+}
+
+.editor-overlay.open {
+  display: flex;
+}
+
+.editor {
+  background: white;
+  width: 100%;
+  max-width: 430px;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 22px;
+  border-radius: 22px;
+}
+
+.editor h2 {
+  margin-top: 0;
+}
+
+.editor label {
+  display: block;
+  margin-top: 14px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.editor input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  margin-top: 6px;
+  font-size: 15px;
+}
+
+.editor button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 15px;
+  background: #087bc4;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.editor button.close {
+  background: #e8edf2;
+  color: #222;
+}
+
+.warning {
+  text-align: center;
+  color: #a00000;
+  font-size: 12px;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+/* Уменьшение интерфейса до 80% */
+
+.app {
+  font-size: 80%;
+}
+
+.top-space {
+  height: 116px;
+}
+
+.language {
+  transform: scale(0.8);
+  transform-origin: top right;
+}
+
+.document {
+  height: 468px;
+  padding: 22px 18px;
+  border-radius: 26px;
+}
+
+.doc-title {
+  font-size: 23px;
+  margin-bottom: 12px;
+}
+
+.doc-type {
+  font-size: 9px;
+  margin-bottom: 17px;
+}
+
+.doc-info {
+  gap: 12px;
+}
+
+.photo {
+  height: 184px;
+}
+
+.details {
+  font-size: 12px;
+}
+
+.details p {
+  margin-bottom: 13px;
+}
+
+.divider {
+  height: 24px;
+  font-size: 18px;
+  margin: 30px -18px 23px;
+}
+
+.full-name {
+  font-size: 22px;
+}
+
+.watermark {
+  font-size: 20px;
+}
+
+.watermark-two {
+  font-size: 14px;
+}
+
+.page {
+  margin: 16px 12px;
+  padding: 18px;
+  min-height: 200px;
+  border-radius: 20px;
+}
+
+.page h2 {
+  font-size: 20px;
+}
+
+.editor {
+  max-width: 430px;
+  padding: 18px;
+}
+
+/* Кнопки оставляем удобными для нажатия */
+
+.more {
+  width: 45px;
+  height: 45px;
+  font-size: 22px;
+}
+
+.dot {
+  width: 11px;
+  height: 11px;
+}
+
+.nav-item {
+  font-size: 11px;
+}
+
+.nav-icon {
+  font-size: 25px;
+}
+
+/* Адаптация для узких экранов */
+
+@media (max-width: 380px) {
+  .document {
+    padding: 18px 14px;
+  }
+
+  .photo {
+    width: 48%;
+    height: 165px;
+  }
+
+  .details {
+    font-size: 11px;
+  }
+
+  .divider {
+    margin-left: -14px;
+    margin-right: -14px;
+  }
+
+  .full-name {
+    font-size: 20px;
+  }
+}
+
+</style>
+</head>
+<!-- Режим приложения -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#75d6df">
+
+<body>
+
+<div class="app">
+
+  <!-- Верхняя область -->
+
+  <div class="top-space">
+
+    <div class="language">
+      <div class="flag"></div>
+      <span>DEMO</span>
+    </div>
+
+  </div>
+
+  <!-- Документы -->
+
+  <section id="documentsPage" class="page active">
+
+    <h2>Документы</h2>
+
+    <div class="cards-area">
+
+      <div class="carousel" id="carousel">
+
+        <div class="document">
+
+          <h1 class="doc-title">еДокумент</h1>
+
+          <div class="doc-type">
+            DEMO • УЧЕБНЫЙ МАКЕТ
+          </div>
+
+          <div class="doc-info">
+
+            <img class="photo" id="photo"
+            alt="Фото отсутствует">
+
+            <div class="details">
+
+              <b>Дата рождения:</b>
+              <p id="outBirth">Не указана</p>
+
+              <b>Тестовый номер:</b>
+              <p id="outNumber">Не указан</p>
+
+            </div>
+
+          </div>
+
+          <div class="divider">
+
+            <div class="marquee" id="updateTicker">
+              ⚠ ФЕЙКОВЫЙ УЧЕБНЫЙ МАКЕТ ОБНОВЛЁН
+            </div>
+
+          </div>
+
+          <div class="full-name" id="outName">
+            ВАШЕ ИМЯ
+          </div>
+
+          <div class="watermark">
+            НЕ НАСТОЯЩИЙ ДОКУМЕНТ
+          </div>
+
+          <div class="watermark-two">
+            DEMO • УЧЕБНЫЙ ПРОЕКТ
+          </div>
+
+          <button class="more" onclick="showMore()">
+            •••
+          </button>
+
+        </div>
+
+        <div class="document">
+
+          <h1 class="doc-title">Мой профиль</h1>
+
+          <div class="doc-type">
+            DEMO • УЧЕБНЫЙ РАЗДЕЛ
+          </div>
+
+          <p>Информация учебного проекта.</p>
+
+          <p>Все данные демонстрационные.</p>
+
+          <div class="watermark">
+            DEMO PROJECT
+          </div>
+
+          <div class="watermark-two">
+            НЕ НАСТОЯЩИЙ ДОКУМЕНТ
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="dots">
+
+      <button class="dot active"
+      onclick="showCard(0)"></button>
+
+      <button class="dot"
+      onclick="showCard(1)"></button>
+
+    </div>
+
+  </section>
+
+  <!-- Лента -->
+
+  <section id="feedPage" class="page">
+
+    <h2>Лента</h2>
+
+    <p>Добро пожаловать в учебное приложение!</p>
+
+    <p>Здесь будут демонстрационные публикации.</p>
+
+    <p>Все материалы являются частью учебного проекта.</p>
+
+  </section>
+
+  <!-- Сервисы -->
+
+  <section id="servicesPage" class="page">
+
+    <h2>Сервисы</h2>
+
+    <p>Учебный раздел сервисов.</p>
+
+    <p>Функции находятся в разработке.</p>
+
+  </section>
+
+  <!-- Меню -->
+
+  <section id="menuPage" class="page">
+
+    <h2>Меню</h2>
+
+    <p>Настройки учебного приложения.</p>
+
+    <button onclick="openEditor()">
+      Изменить данные
+    </button>
+
+    <p class="warning">
+      DEMO • НЕОФИЦИАЛЬНЫЙ ПРОЕКТ
+    </p>
+
+  </section>
+
+  <!-- Нижнее меню -->
+
+  <nav class="bottom-nav">
+
+    <button class="nav-item active"
+    onclick="navigate('documentsPage',this)">
+
+      <span class="nav-icon">Doc</span>
+      <span>Документы</span>
+
+    </button>
+
+    <button class="nav-item"
+    onclick="navigate('feedPage',this)">
+
+      <span class="nav-icon">info</span>
+      <span>Информация</span>
+
+    </button>
+
+    <button class="nav-item"
+    onclick="openEditor(this)">
+
+      <span class="nav-icon">✎</span>
+      <span>Изменить</span>
+
+    </button>
+
+    <button class="nav-item"
+    onclick="navigate('servicesPage',this)">
+
+      <span class="nav-icon">ϟ</span>
+      <span>Сервисы</span>
+
+    </button>
+
+    <button class="nav-item"
+    onclick="navigate('menuPage',this)">
+
+      <span class="nav-icon">◎</span>
+      <span>Меню</span>
+
+    </button>
+
+  </nav>
+
+</div>
+
+<!-- Окно редактора -->
+
+<div class="editor-overlay" id="editorOverlay">
+
+  <div class="editor">
+
+    <h2>Изменить данные</h2>
+
+    <label>Фамилия</label>
+    <input id="surname" placeholder="Фамилия">
+
+    <label>Имя</label>
+    <input id="firstname" placeholder="Имя">
+
+    <label>Отчество</label>
+    <input id="patronymic" placeholder="Отчество">
+
+    <label>Дата рождения</label>
+    <input id="birth" type="date">
+
+    <label>Тестовый номер</label>
+    <input id="number" placeholder="DEMO-0000">
+
+    <label>Фотография</label>
+    <input type="file" id="photoInput" accept="image/*">
+
+    <button onclick="updateCard()">
+      Сохранить изменения
+    </button>
+
+    <button class="close" onclick="closeEditor()">
+      Закрыть
+    </button>
+
+    <div class="warning">
+      ⚠ УЧЕБНЫЙ МАКЕТ
+      <br>
+      НЕ НАСТОЯЩИЙ ДОКУМЕНТ
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+/* Ключ хранения данных.
+   localStorage автоматически разделяется
+   между разными сайтами (origin). */
+
+const STORAGE_KEY = "demoAppDataV1";
+
+let selectedPhoto = "";
+
+/* Навигация */
+
+function navigate(pageId, button) {
+
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  $(pageId).classList.add("active");
+
+  document.querySelectorAll(".nav-item").forEach(item => {
+    item.classList.remove("active");
+  });
+
+  button.classList.add("active");
+
+}
+
+/* Переключение карточек */
+
+function showCard(index) {
+
+  const carousel = $("carousel");
+  const card = carousel.querySelector(".document");
+
+  const distance =
+    card.offsetWidth + 22;
+
+  carousel.style.transform =
+    `translateX(-${index * distance}px)`;
+
+  document.querySelectorAll(".dot").forEach((dot,i) => {
+    dot.classList.toggle("active",i === index);
+  });
+
+}
+
+/* Открытие редактора */
+
+function openEditor(button) {
+
+  $("editorOverlay").classList.add("open");
+
+  document.querySelectorAll(".nav-item").forEach(item => {
+    item.classList.remove("active");
+  });
+
+  if (button) {
+    button.classList.add("active");
+  }
+
+}
+
+/* Закрытие редактора */
+
+function closeEditor() {
+
+  $("editorOverlay").classList.remove("open");
+
+  document.querySelectorAll(".nav-item").forEach(item => {
+    item.classList.remove("active");
+  });
+
+  document.querySelectorAll(".nav-item")[0]
+    .classList.add("active");
+
+}
+
+/* Сохранение данных */
+
+function saveData() {
+
+  const data = {
+
+    surname: $("surname").value,
+    firstname: $("firstname").value,
+    patronymic: $("patronymic").value,
+    birth: $("birth").value,
+    number: $("number").value,
+    photo: selectedPhoto
+
+  };
+
+  try {
+
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(data)
+    );
+
+    return true;
+
+  } catch (error) {
+
+    alert(
+      "Не удалось сохранить данные. " +
+      "Возможно, закончилось место в хранилище браузера."
+    );
+
+    console.error(error);
+
+    return false;
+
+  }
+
+}
+
+/* Загрузка сохранённых данных */
+
+function loadData() {
+
+  const saved = localStorage.getItem(STORAGE_KEY);
+
+  if (!saved) return;
+
+  try {
+
+    const data = JSON.parse(saved);
+
+    $("surname").value = data.surname || "";
+    $("firstname").value = data.firstname || "";
+    $("patronymic").value = data.patronymic || "";
+    $("birth").value = data.birth || "";
+    $("number").value = data.number || "";
+
+    selectedPhoto = data.photo || "";
+
+    renderCard();
+
+  } catch (error) {
+
+    console.error(
+      "Ошибка загрузки сохранённых данных:",
+      error
+    );
+
+  }
+
+}
+
+/* Отображение информации */
+
+function renderCard() {
+
+  const name = [
+    $("surname").value,
+    $("firstname").value,
+    $("patronymic").value
+  ].filter(Boolean).join(" ");
+
+  $("outName").textContent =
+    name || "ВАШЕ ИМЯ";
+
+  $("outBirth").textContent =
+    $("birth").value || "Не указана";
+
+  $("outNumber").textContent =
+    $("number").value || "Не указан";
+
+  if (selectedPhoto) {
+
+    $("photo").src = selectedPhoto;
+
+  } else {
+
+    $("photo").removeAttribute("src");
+
+  }
+
+}
+
+/* Обновление карточки */
+
+function updateCard() {
+
+  renderCard();
+
+  if (saveData()) {
+
+    closeEditor();
+
+  }
+
+}
+
+/* Выбор фотографии */
+
+$("photoInput").addEventListener("change", function(e) {
+
+  const file = e.target.files[0];
+
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+
+    alert("Выберите файл изображения.");
+
+    return;
+
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(event) {
+
+    selectedPhoto = event.target.result;
+
+    $("photo").src = selectedPhoto;
+
+  };
+
+  reader.onerror = function() {
+
+    alert("Не удалось прочитать фотографию.");
+
+  };
+
+  reader.readAsDataURL(file);
+
+});
+
+/* Дополнительная кнопка */
+
+function showMore() {
+
+  alert(
+    "DEMO — Учебная карточка. " +
+    "Не является настоящим документом."
+  );
+
+}
+
+/* Дата обновления */
+
+function updateTickerDate() {
+
+  const today = new Date();
+
+  const date = today.toLocaleDateString("ru-RU", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric"
+  });
+
+  $("updateTicker").textContent =
+    "⚠ ФЕЙКОВЫЙ УЧЕБНЫЙ МАКЕТ ОБНОВЛЁН — " +
+    date +
+    " • DEMO • НЕ НАСТОЯЩИЙ ДОКУМЕНТ";
+
+}
+
+/* Запуск приложения */
+
+loadData();
+
+updateTickerDate();
+
+</script>
+
+</body>
+</html>
